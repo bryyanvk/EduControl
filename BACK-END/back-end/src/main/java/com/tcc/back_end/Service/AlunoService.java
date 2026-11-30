@@ -13,6 +13,8 @@ import com.tcc.back_end.Repository.TurmaRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.dao.DuplicateKeyException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -81,6 +83,7 @@ public class AlunoService {
         }
     }
 
+    @Transactional
     public synchronized String CadastrarAluno(AlunoRequestDTO dto) {
 
         validarMatricula(dto.getMatricula(), null);
@@ -103,7 +106,19 @@ public class AlunoService {
             turma.setAlunos(new ArrayList<>());
         }
 
-        String resultado = alunorepository.CadastrarAluno(aluno);
+        String resultado;
+
+        try {
+
+            resultado = alunorepository.CadastrarAluno(aluno);
+
+        } catch (DuplicateKeyException e) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Já existe um aluno ou cartão RFID cadastrado com esses dados."
+            );
+        }
 
         if ("Aluno cadastrado!!".equals(resultado)) {
 
@@ -134,6 +149,7 @@ public class AlunoService {
         return AlunoMapper.toResponse(aluno);
     }
 
+    @Transactional
     public synchronized String updateAluno(int id, AlunoRequestDTO dto) {
 
         Aluno alunoAtual = alunorepository.buscarAlunoPorId(id);
@@ -161,7 +177,19 @@ public class AlunoService {
         Aluno alunoAtualizado = AlunoMapper.toModel(dto, turmaNova);
         alunoAtualizado.setId(id);
 
-        String resultado = alunorepository.updateAluno(id, alunoAtualizado);
+        String resultado;
+
+        try {
+
+            resultado = alunorepository.updateAluno(id, alunoAtualizado);
+
+        } catch (DuplicateKeyException e) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Já existe um aluno ou cartão RFID cadastrado com esses dados."
+            );
+        }
 
         if (!Objects.equals(
                 turmaAntiga != null ? turmaAntiga.getId() : null,
@@ -181,6 +209,7 @@ public class AlunoService {
         return resultado;
     }
 
+    @Transactional
     public String deleteAluno(int id) {
 
         Aluno aluno = alunorepository.buscarAlunoPorId(id);
@@ -203,4 +232,5 @@ public class AlunoService {
 
         return resultado;
     }
+
 }

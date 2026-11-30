@@ -12,7 +12,7 @@ import { DetalhesAluno } from "~/components/DetalhesAluno";
 import { GerarRelatorio } from "~/components/GerarRelatorio";
 import { Sidebar } from "~/components/Sidebar";
 import { useEffect, useState } from "react";
-import { filtrarAlunos, textoDaData } from "~/utils/filtros";
+import { filtrarAlunos, ordenarTurmas, textoDaData } from "~/utils/filtros";
 import { useUsuario } from "~/hooks/useUsuario";
 import { Paginacao } from "~/components/Paginacao";
 import { usePaginacao } from "~/hooks/usePaginacao";
@@ -382,7 +382,7 @@ export function Relatorios() {
                 >
                   <option>Todas as turmas</option>
 
-                  {turmasDoBack.map((t) => (
+                  {ordenarTurmas(turmasDoBack).map((t) => (
                     <option key={t.id} value={t.nome}>
                       {t.nome}
                     </option>

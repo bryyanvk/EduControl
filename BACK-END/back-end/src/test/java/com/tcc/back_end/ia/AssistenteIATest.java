@@ -196,13 +196,17 @@ class AssistenteIATest {
 
     @Test
     @Order(7)
-    void professorNaoAlteraConfiguracoes() throws Exception {
+    void professorPropoeAparenciaMasNaoAlteraSemConfirmar() throws Exception {
 
+        // Aparência é liberada para todos os perfis, mas só muda após confirmar.
         MockHttpServletResponse r = perguntar(JOAO, "mude a cor do sistema para escuro");
         assertEquals(200, r.getStatus());
-        assertTrue(((String) JsonPath.read(corpo(r), "$.resposta"))
-                .contains("não tem permissão"), corpo(r));
-        assertFalse(corpo(r).contains("acaoPendente"), corpo(r));
+        assertEquals("ALTERAR_APARENCIA",
+                JsonPath.read(corpo(r), "$.acaoPendente.tipo"), corpo(r));
+
+        String id = JsonPath.read(corpo(r), "$.acaoPendente.id");
+        assertEquals(200, enviar(post("/api/ia/acoes/" + id + "/cancelar"),
+                JOAO, null).getStatus());
 
         assertTrue(corpo(enviar(get("/edu/config/geral"), JOAO, null))
                 .contains("\"aparencia\":\"auto\""));

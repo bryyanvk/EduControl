@@ -30,7 +30,7 @@ import {
   statusDaPresenca,
 } from "~/utils/indicadoresFrequencia";
 import { useEffect, useState } from "react";
-import { filtrarAlunos, textoDaData } from "~/utils/filtros";
+import { filtrarAlunos, ordenarTurmas, textoDaData } from "~/utils/filtros";
 import { useUsuario } from "~/hooks/useUsuario";
 import { fotoOuPadrao } from "~/utils/fotoPerfil";
 
@@ -165,6 +165,7 @@ export function Alunos() {
     setBusca("");
     setTurma("Todas as turmas");
     setStatus("Todos");
+    setOrdem("Todos");
     paginacao.irPara(0);
     setAviso(aluno.nome + " foi cadastrado.");
     setTimeout(() => setAviso(""), 6000);
@@ -360,7 +361,7 @@ export function Alunos() {
                       <option>Todas as turmas</option>
                       <option>Sem turma</option>
 
-                      {turmasDoBack.map((t) => (
+                      {ordenarTurmas(turmasDoBack).map((t) => (
                         <option key={t.id}>{t.nome}</option>
                       ))}
                     </select>

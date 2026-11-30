@@ -18,7 +18,7 @@ import { buscarSalas, buscarTurmas, editarSala, excluirSala, excluirTurma, texto
 import { salaDoBack, statusParaBack } from "~/utils/conversaoBack";
 import { Sidebar } from "~/components/Sidebar";
 import { useEffect, useState } from "react";
-import { filtrarSalas } from "~/utils/filtros";
+import { filtrarSalas, ordenarTurmas } from "~/utils/filtros";
 import { useUsuario } from "~/hooks/useUsuario";
 import { fotoOuPadrao } from "~/utils/fotoPerfil";
 
@@ -251,7 +251,8 @@ export function Salas() {
             </div>
           </div>
 
-          <div className="app-grid-relatorio p-5"> 
+          <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="app-grid-relatorio p-5">
             <div className="app-report-stat relative">
               <div className="app-report-icon blue">
                 <Building2 size={20} />
@@ -417,13 +418,10 @@ export function Salas() {
                 <label>Turma</label>
                 <select value={turma} onChange={(e) => setTurma(e.target.value)}>
                   <option>Todas as turmas</option>
-                  <option>6º Ano</option>
-                  <option>7º Ano</option>
-                  <option>8º Ano</option>
-                  <option>9º Ano</option>
-                  <option>1º Ano EM</option>
-                  <option>2º Ano EM</option>
-                  <option>3º Ano EM</option>
+                  <option>Sem turma</option>
+                  {ordenarTurmas(turmasDoBack).map((t) => (
+                    <option key={t.id}>{t.nome}</option>
+                  ))}
                 </select>
               </div>
 
@@ -566,10 +564,11 @@ export function Salas() {
           </div>
 
           </div>
+          </div>
 
-            
-          
-          
+
+
+
         </div>
 
         

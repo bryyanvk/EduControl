@@ -8,6 +8,7 @@ const PERMISSOES_SECRETARIO = [
   "pagina.alunos",
   "pagina.configuracoes",
   "pagina.perfil",
+  "configuracoes.pessoais",
   "alunos.cadastrar",
   "alunos.editar",
   "presenca.registrar",
@@ -22,7 +23,9 @@ const PERMISSOES_PROFESSOR = [
   "pagina.presenca",
   "pagina.salas",
   "pagina.alunos",
+  "pagina.configuracoes",
   "pagina.perfil",
+  "configuracoes.pessoais",
   "perfil.editarProprio",
   "perfil.alterarSenha",
 ];

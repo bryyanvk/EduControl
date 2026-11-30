@@ -6,8 +6,9 @@ import {
   type AlunoAPI,
   type PresencaAPI,
 } from "~/utils/registroHoje";
+import { buscarTurmas } from "~/services/api";
 import { formatarDataCurta } from "~/utils/formatacao";
-import { textoDaData } from "~/utils/filtros";
+import { ordenarTurmas, semAcento, textoDaData } from "~/utils/filtros";
 
 const STATUS = ["Presente", "Atrasado", "Justificado", "Ausente"];
 
@@ -73,7 +74,14 @@ export function RegistrarPresenca({
 
   const [turma, setTurma] = useState("Todas as turmas");
   const [busca, setBusca] = useState("");
+  const [turmasDoBack, setTurmasDoBack] = useState<any[]>([]);
   const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    buscarTurmas()
+      .then((dados) => setTurmasDoBack(dados))
+      .catch(() => setTurmasDoBack([]));
+  }, []);
   const [salvando, setSalvando] = useState(false);
 
   const [rascunho, setRascunho] = useState(() => {
@@ -110,9 +118,7 @@ export function RegistrarPresenca({
     const passaTurma =
       turma === "Todas as turmas" || aluno.turma === turma;
 
-    const passaBusca = aluno.nome
-      .toLowerCase()
-      .includes(busca.trim().toLowerCase());
+    const passaBusca = semAcento(aluno.nome ?? "").includes(semAcento(busca.trim()));
 
     return passaTurma && passaBusca;
   });
@@ -317,12 +323,9 @@ export function RegistrarPresenca({
                 onChange={(e) => setTurma(e.target.value)}
               >
                 <option>Todas as turmas</option>
-                <option>7º Ano A</option>
-                <option>7º Ano B</option>
-                <option>8º Ano A</option>
-                <option>8º Ano B</option>
-                <option>9º Ano A</option>
-                <option>9º Ano B</option>
+                {ordenarTurmas(turmasDoBack).map((t) => (
+                  <option key={t.id}>{t.nome}</option>
+                ))}
               </select>
             </div>
 

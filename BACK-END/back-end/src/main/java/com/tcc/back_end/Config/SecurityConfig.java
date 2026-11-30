@@ -186,8 +186,11 @@ public class SecurityConfig {
                         // CONFIGURAÇÕES DA ESCOLA
                         .requestMatchers(HttpMethod.GET, "/edu/config/regras")
                         .hasAnyRole("FUNCIONARIO", "ADMINISTRADOR")
-                        // O tema vale para todos os perfis.
+                        // O tema (aparência) vale para todos os perfis: ler e trocar.
+                        // As demais configurações continuam só do ADMINISTRADOR.
                         .requestMatchers(HttpMethod.GET, "/edu/config/geral")
+                        .hasAnyRole("FUNCIONARIO", "ADMINISTRADOR", "PROFESSOR")
+                        .requestMatchers(HttpMethod.PUT, "/edu/config/geral")
                         .hasAnyRole("FUNCIONARIO", "ADMINISTRADOR", "PROFESSOR")
                         .requestMatchers("/edu/config/**")
                         .hasRole("ADMINISTRADOR")

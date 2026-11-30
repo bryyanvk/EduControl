@@ -296,6 +296,9 @@ public class PresencaService {
             existente.setTipo(TipoMarcacao.ENTRADA);
             existente.setOrigem(OrigemRegistro.MANUAL);
 
+            // Persiste no banco (antes só o objeto em memória era alterado).
+            presencarepository.atualizar(existente);
+
             notificacaoService.atualizarNotificacoes();
 
             return "Registro manual atualizado com sucesso!";

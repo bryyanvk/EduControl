@@ -52,7 +52,12 @@ export function Configuracao() {
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
 
-  const { pode, usuario } = useUsuario();
+  const { pode, usuario, perfil } = useUsuario();
+
+  // O professor só mexe na aparência (aba Geral) e na própria senha.
+  const abasVisiveis = ABAS.filter(
+    (a) => perfil !== "professor" || a.nome === "Geral" || a.nome === "Segurança"
+  );
 
   let permissaoDaAba = "configuracoes.pessoais";
 
@@ -103,32 +108,40 @@ export function Configuracao() {
       try {
         setCarregando(true);
 
+        // Só a aparência vale para todos os perfis; as demais configurações
+        // podem ser negadas pelo servidor (403) e não podem impedir a carga do tema.
         const [regras, geral, dadosNotificacoes, rfid] = await Promise.all([
-          buscarRegrasEscola(),
+          buscarRegrasEscola().catch(() => null),
           buscarConfiguracaoGeral(),
-          buscarNotificacoes(),
-          buscarConfiguracaoRFID(),
+          buscarNotificacoes().catch(() => null),
+          buscarConfiguracaoRFID().catch(() => null),
         ]);
 
-        setHorarioLimite(
-          String(regras.horarioLimite ?? "07:10").slice(0, 5)
-        );
+        if (regras) {
+          setHorarioLimite(
+            String(regras.horarioLimite ?? "07:10").slice(0, 5)
+          );
 
-        setAnoLetivo(String(regras.anoLetivo ?? 2026));
-        setTurno(regras.turno ?? "Matutino");
+          setAnoLetivo(String(regras.anoLetivo ?? 2026));
+          setTurno(regras.turno ?? "Matutino");
+        }
 
         setAparencia(geral.aparencia ?? "auto");
 
-        setNotificacoes(dadosNotificacoes.notificacoesSistema ?? true);
-        setFaltas(dadosNotificacoes.faltasAtrasos ?? true);
-        setAlunosRisco(dadosNotificacoes.alunosEmRisco ?? true);
-        setNovosAlunos(dadosNotificacoes.novosAlunos ?? false);
-        setProfessoresAusentes(
-          dadosNotificacoes.professoresAusentes ?? true
-        );
-        setEmailRelatorios(dadosNotificacoes.relatoriosEmail ?? false);
+        if (dadosNotificacoes) {
+          setNotificacoes(dadosNotificacoes.notificacoesSistema ?? true);
+          setFaltas(dadosNotificacoes.faltasAtrasos ?? true);
+          setAlunosRisco(dadosNotificacoes.alunosEmRisco ?? true);
+          setNovosAlunos(dadosNotificacoes.novosAlunos ?? false);
+          setProfessoresAusentes(
+            dadosNotificacoes.professoresAusentes ?? true
+          );
+          setEmailRelatorios(dadosNotificacoes.relatoriosEmail ?? false);
+        }
 
-        setRfidAtivo(rfid.leitorAtivo ?? true);
+        if (rfid) {
+          setRfidAtivo(rfid.leitorAtivo ?? true);
+        }
       } catch (erro) {
         console.error("Erro ao carregar configurações:", erro);
         setMensagem(
@@ -236,7 +249,9 @@ export function Configuracao() {
           <div className="flex items-center gap-4">
             <button
               type="button"
-              onClick={() => setAba("Notificações")}
+              onClick={() => {
+                if (perfil !== "professor") setAba("Notificações");
+              }}
               title="Notificações"
             >
               <BellRing
@@ -280,7 +295,7 @@ export function Configuracao() {
             )}
 
             <div className="app-card flex flex-wrap gap-2 p-4">
-              {ABAS.map(({ nome }) => (
+              {abasVisiveis.map(({ nome }) => (
                 <button
                   key={nome}
                   type="button"

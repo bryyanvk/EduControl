@@ -45,8 +45,8 @@ O sino mostra alertas reais do sistema: faltas consecutivas, aluno em risco, nov
 
 ## PERFIS
 - Administrador: acesso total (inclui equipe, exclusões e configurações do sistema).
-- Secretário (FUNCIONARIO no back-end): Início, Relatórios, IA, Team (consulta), Presenças (registrar e corrigir), Salas, Alunos (cadastrar e editar), Settings e Perfil. Não exclui alunos nem gerencia equipe.
-- Professor: Início, IA, Presenças, Salas, Alunos e Perfil, somente para consulta; edita só o próprio perfil e senha.
+- Secretário (FUNCIONARIO no back-end; também pode trocar a aparência): Início, Relatórios, IA, Team (consulta), Presenças (registrar e corrigir), Salas, Alunos (cadastrar e editar), Settings e Perfil. Não exclui alunos nem gerencia equipe.
+- Professor: Início, IA, Presenças, Salas, Alunos, Settings (somente a aparência) e Perfil; consulta, edita só o próprio perfil e senha e pode trocar a aparência.
 
 ## AJUDA_ADMINISTRADOR
 Você pode me perguntar, por exemplo:

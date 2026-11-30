@@ -83,6 +83,7 @@ export function Team() {
         normalizar(funcionario.nome).includes(termo) ||
         normalizar(funcionario.cargo).includes(termo) ||
         normalizar(funcionario.email).includes(termo) ||
+        normalizar(funcionario.setor).includes(termo) ||
         normalizar(funcionario.matricula).includes(termo);
 
       const correspondeCargo =

@@ -90,14 +90,6 @@ public class PerfilService {
             return "É necessário informar o ID do profissional!";
         }
 
-        Team team = teamRepository.buscarTeamPorId(id);
-
-        if (team == null) {
-            return "Profissional não encontrado!";
-        }
-
-        team.setUltimoAcesso(LocalDateTime.now());
-
-        return "Último acesso atualizado!";
+        return teamRepository.registrarUltimoAcesso(id);
     }
 }

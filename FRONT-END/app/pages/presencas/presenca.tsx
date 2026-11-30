@@ -35,7 +35,9 @@ function converterStatus(status: string) {
     PRESENTE: "Presente",
     ATRASADO: "Atrasado",
     JUSTIFICADO: "Justificado",
+    FALTA: "Ausente",
     AUSENTE: "Ausente",
+    PENDENTE: "Pendente",
   };
 
   return mapa[status] ?? status;
@@ -120,7 +122,7 @@ export function Presenca() {
 
     return {
       ...aluno,
-      turma: aluno.turmaNome,
+      turma: aluno.turmaNome || "Sem turma",
       statusHoje: ultimoRegistro
         ? converterStatus(ultimoRegistro.status)
         : "Pendente",
@@ -134,7 +136,7 @@ export function Presenca() {
     id: registro.id,
     alunoId: registro.alunoId,
     nome: registro.alunoNome,
-    turma: registro.turmaNome,
+    turma: registro.turmaNome || "Sem turma",
     data: registro.data,
     entrada: horarioCurto(registro.horario),
     status: converterStatus(registro.status),
@@ -365,12 +367,13 @@ export function Presenca() {
                       }}
                     >
                       <option>Todas as turmas</option>
-                      <option>7º Ano A</option>
-                      <option>7º Ano B</option>
-                      <option>8º Ano A</option>
-                      <option>8º Ano B</option>
-                      <option>9º Ano A</option>
-                      <option>9º Ano B</option>
+                      {Array.from(
+                        new Set(alunosAPI.map((a) => a.turmaNome || "Sem turma"))
+                      )
+                        .sort()
+                        .map((nome) => (
+                          <option key={nome}>{nome}</option>
+                        ))}
                     </select>
                   </div>
 

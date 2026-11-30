@@ -11,8 +11,8 @@ import com.tcc.back_end.ia.Model.UsuarioIA;
  * - Telefone de membro da equipe: ADMINISTRADOR e FUNCIONARIO veem o de qualquer
  *   um; PROFESSOR vê somente o próprio.
  * - Ler aparência do sistema: qualquer perfil.
- * - Alterar aparência e notificações: somente ADMINISTRADOR
- *   (igual a PUT /edu/config/**).
+ * - Alterar aparência: qualquer perfil (igual a PUT /edu/config/geral).
+ * - Alterar notificações: somente ADMINISTRADOR (igual a PUT /edu/config/**).
  * - Nunca: CPF, endereço, senha, data de nascimento, RFID.
  */
 public final class PermissoesIA {
@@ -31,6 +31,10 @@ public final class PermissoesIA {
         }
 
         return usuario.id() != null && usuario.id().equals(alvo.getId());
+    }
+
+    public static boolean podeAlterarAparencia(UsuarioIA usuario) {
+        return usuario != null && usuario.tipoAcesso() != null;
     }
 
     public static boolean podeAlterarConfiguracoes(UsuarioIA usuario) {

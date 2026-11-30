@@ -487,4 +487,23 @@ class FluxoEduControlTest {
         String unica = texto(enviar(get("/edu/encsala/20"), ADMIN, null));
         assertTrue(unica.contains("3C") && !unica.contains("\"turma\":"), unica);
     }
+
+    @Test
+    @Order(21)
+    void qualquerPerfilTrocaAparenciaMasSoAdminMexeNasDemaisConfiguracoes() throws Exception {
+
+        // Aparência (PUT /edu/config/geral) é liberada para o professor.
+        assertEquals(200, enviar(put("/edu/config/geral"), PROFESSOR,
+                "{\"aparencia\":\"escuro\",\"idioma\":\"pt-BR\"}").getStatus());
+        assertTrue(texto(enviar(get("/edu/config/geral"), PROFESSOR, null))
+                .contains("\"aparencia\":\"escuro\""));
+
+        // As outras configurações continuam só do administrador.
+        assertEquals(403, enviar(put("/edu/config/regras"), PROFESSOR,
+                "{\"horarioLimite\":\"07:10\",\"anoLetivo\":2026,\"turno\":\"Matutino\"}").getStatus());
+        assertEquals(403, enviar(put("/edu/config/notificacoes"), PROFESSOR,
+                "{\"notificacoesSistema\":true}").getStatus());
+        assertEquals(403, enviar(put("/edu/config/rfid"), PROFESSOR,
+                "{\"leitorAtivo\":true}").getStatus());
+    }
 }

@@ -243,11 +243,9 @@ public class FerramentasIAService {
 
     public Proposta proporAparencia(UsuarioIA usuario, String valor) {
 
-        if (!PermissoesIA.podeAlterarConfiguracoes(usuario)) {
-            return Proposta.recusa("Seu perfil ("
-                    + rotuloSingular(usuario.tipoAcesso())
-                    + ") não tem permissão para alterar configurações do "
-                    + "sistema. Peça a um administrador.");
+        if (!PermissoesIA.podeAlterarAparencia(usuario)) {
+            return Proposta.recusa("Não consegui identificar o seu perfil "
+                    + "para alterar a aparência.");
         }
 
         if (valor == null) {
@@ -328,7 +326,11 @@ public class FerramentasIAService {
      */
     public String executar(UsuarioIA usuario, AcaoPendente acao) {
 
-        if (!PermissoesIA.podeAlterarConfiguracoes(usuario)) {
+        boolean permitido = acao.tipo() == TipoAcaoIA.ALTERAR_APARENCIA
+                ? PermissoesIA.podeAlterarAparencia(usuario)
+                : PermissoesIA.podeAlterarConfiguracoes(usuario);
+
+        if (!permitido) {
             throw new SecurityException("Sem permissão para alterar configurações.");
         }
 
