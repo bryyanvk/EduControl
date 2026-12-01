@@ -45,7 +45,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import Lohran from "../../../public/lohran-avatar.png";
+import { fotoOuPadrao } from "../../utils/fotoPerfil";
 
 function converterPresencaDoBack(registro: any) {
   return {
@@ -276,7 +276,7 @@ export function Relatorios() {
 
             <div className="app-avatar">
               <img
-                src={Lohran}
+                src={fotoOuPadrao(usuario?.fotoPerfil, usuario?.nome)}
                 alt="Profile"
                 className="h-full w-full rounded-full object-cover"
               />
