@@ -94,7 +94,9 @@ public class SecurityConfig {
                 "http://127.0.0.1:*",
                 "http://192.168.*:*",
                 "http://10.*:*",
-                "http://172.*:*"
+                "http://172.*:*",
+                "https://educontrol-one.vercel.app",
+                "https://educontrol-*.vercel.app"
         ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
