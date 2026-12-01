@@ -11,7 +11,10 @@ import {
   UserCircle,
   PanelLeftClose,
   PanelLeftOpen,
+  Menu,
+  X,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useUsuario } from "~/hooks/useUsuario";
 import { useSidebarRecolhida } from "~/hooks/useSidebarRecolhida";
@@ -19,7 +22,26 @@ import { useSidebarRecolhida } from "~/hooks/useSidebarRecolhida";
 export function Sidebar({ ativo }: { ativo: string }) {
   const navigate = useNavigate();
   const { pode, sair } = useUsuario();
-  const { recolhida, alternar } = useSidebarRecolhida();
+  const { recolhida: recolhidaSalva, alternar } = useSidebarRecolhida();
+
+  // Em telas pequenas o menu vira uma gaveta e sempre aparece completo.
+  const [celular, setCelular] = useState(false);
+  const [aberto, setAberto] = useState(false);
+
+  useEffect(() => {
+    const consulta = window.matchMedia("(max-width: 767px)");
+    const atualizar = () => {
+      setCelular(consulta.matches);
+      if (!consulta.matches) {
+        setAberto(false);
+      }
+    };
+    atualizar();
+    consulta.addEventListener("change", atualizar);
+    return () => consulta.removeEventListener("change", atualizar);
+  }, []);
+
+  const recolhida = recolhidaSalva && !celular;
 
   let classeRecolhida = "";
   if (recolhida) {
@@ -65,7 +87,10 @@ export function Sidebar({ ativo }: { ativo: string }) {
 
     return (
       <a
-        onClick={() => navigate(rota)}
+        onClick={() => {
+          setAberto(false);
+          navigate(rota);
+        }}
         title={titulo}
         className={`${classe} cursor-pointer ${classeRecolhida}`}
       >
@@ -75,11 +100,12 @@ export function Sidebar({ ativo }: { ativo: string }) {
   }
 
   function sairDoSistema() {
+    setAberto(false);
     sair();
     navigate("/log");
   }
 
-  let classeAside = "";
+  let classeAside = aberto ? "" : "max-md:-translate-x-full";
   let textoBotao = "Recolher menu";
   let classeBotao = "right-2";
   let iconeBotao = <PanelLeftClose size={20} />;
@@ -92,7 +118,7 @@ export function Sidebar({ ativo }: { ativo: string }) {
   );
 
   if (recolhida) {
-    classeAside = "!w-[72px] !min-w-[72px]";
+    classeAside += " !w-[72px] !min-w-[72px]";
     textoBotao = "Expandir menu";
     classeBotao = "left-1/2 -translate-x-1/2";
     iconeBotao = <PanelLeftOpen size={20} />;
@@ -105,15 +131,32 @@ export function Sidebar({ ativo }: { ativo: string }) {
   }
 
   return (
+    <>
+    <button
+      type="button"
+      onClick={() => setAberto(!aberto)}
+      aria-label={aberto ? "Fechar menu" : "Abrir menu"}
+      className="fixed left-3 top-4 z-50 rounded-lg bg-[#0d4c5c] p-2 text-white shadow-lg md:hidden"
+    >
+      {aberto ? <X size={20} /> : <Menu size={20} />}
+    </button>
+
+    {aberto && (
+      <div
+        onClick={() => setAberto(false)}
+        className="fixed inset-0 z-30 bg-black/50 md:hidden"
+      />
+    )}
+
     <aside
-      className={`app-sidebar relative transition-[width,min-width] duration-300 ${classeAside}`}
+      className={`app-sidebar relative transition-[width,min-width,transform] duration-300 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-40 max-md:w-64 max-md:overflow-y-auto max-md:pt-16 ${classeAside}`}
     >
       <button
         type="button"
         onClick={alternar}
         title={textoBotao}
         aria-label={textoBotao}
-        className={`absolute top-4 z-20 rounded-md p-1 text-current hover:bg-black/10 dark:hover:bg-white/10 ${classeBotao}`}
+        className={`absolute top-4 z-20 rounded-md p-1 text-current hover:bg-black/10 max-md:hidden dark:hover:bg-white/10 ${classeBotao}`}
       >
         {iconeBotao}
       </button>
@@ -151,5 +194,6 @@ export function Sidebar({ ativo }: { ativo: string }) {
         </a>
       </div>
     </aside>
+    </>
   );
 }

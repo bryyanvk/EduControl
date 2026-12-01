@@ -282,7 +282,7 @@ export function Relatorios() {
               />
             </div>
 
-            <span className="text-lg font-semibold text-gray-900 dark:text-[#f5fffc]">
+            <span className="hidden text-lg font-semibold text-gray-900 sm:inline dark:text-[#f5fffc]">
               {usuario?.nome ?? ""}
             </span>
           </div>
@@ -583,7 +583,8 @@ export function Relatorios() {
               </div>
 
               <div className="overflow-x-auto p-4">
-                <table className="w-full border-collapse text-left">
+                <div className="overflow-x-auto">
+                <table className="min-w-[640px] w-full border-collapse text-left">
                   <thead>
                     <tr className="border-b border-slate-200 text-left dark:border-white/10">
                       <th className="py-3 p-2">#</th>
@@ -662,6 +663,7 @@ export function Relatorios() {
                       ))}
                   </tbody>
                 </table>
+                </div>
               </div>
 
               <div className="px-4 pb-4">

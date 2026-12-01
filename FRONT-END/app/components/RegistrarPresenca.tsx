@@ -287,7 +287,7 @@ export function RegistrarPresenca({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl rounded-2xl border border-black/10 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#151515]"
+        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-black/10 bg-white p-4 sm:p-6 shadow-2xl dark:border-white/10 dark:bg-[#151515]"
       >
         <div className="mb-5 flex items-center justify-between">
           <div>

@@ -20,7 +20,7 @@ export function ConfirmarExclusao({ titulo, mensagem, aoConfirmar, aoCancelar }:
         role="dialog"
         aria-modal="true"
         aria-label={titulo}
-        className="app-card w-full max-w-md p-6"
+        className="app-card w-full max-w-md p-4 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="mb-2 text-xl font-bold">{titulo}</h2>

@@ -20,11 +20,11 @@ body {
 
 @layer components {
   .app-shell {
-   @apply flex h-screen overflow-hidden bg-gray-100 text-gray-900 dark:bg-[#03080c] dark:text-[#edf7f4];
+   @apply flex h-dvh overflow-hidden bg-gray-100 text-gray-900 dark:bg-[#03080c] dark:text-[#edf7f4];
   }
 
   .app-sidebar {
-    @apply flex h-screen shrink-0 flex-col bg-[#0d4c5c] px-5 py-6 text-sm text-white;
+    @apply flex h-dvh shrink-0 flex-col bg-[#0d4c5c] px-5 py-6 text-sm text-white;
   }
 
 
@@ -47,13 +47,13 @@ body {
   }
 
   .app-header {
-    @apply w-full bg-white/95 p-4 shadow-xl shadow-slate-200/70 flex flex-wrap justify-between items-center gap-4 border-b
+    @apply w-full bg-white/95 p-4 max-md:pl-16 shadow-xl shadow-slate-200/70 flex flex-wrap justify-between items-center gap-4 border-b
      border-slate-200 backdrop-blur transition
      dark:bg-[#071015]/95 dark:shadow-black/30 dark:border-white/10;
   }
 
   .app-header-actions {
-    @apply ml-auto flex items-center justify-end gap-4;
+    @apply ml-auto flex flex-wrap items-center justify-end gap-2 sm:gap-4;
   }
 
   .app-title {
@@ -75,11 +75,11 @@ body {
   }
 
   .app-content-grid {
-    @apply p-4 rounded-lg h-full max-h-180 m-4 grid grid-cols-1 gap-4 bg-gray-100 lg:grid-cols-3 dark:bg-[#03080c];
+    @apply p-2 rounded-lg h-full max-h-180 m-2 sm:p-4 sm:m-4 grid grid-cols-1 gap-4 bg-gray-100 lg:grid-cols-3 dark:bg-[#03080c];
   }
 
   .app-page-grid {
-    @apply p-4 m-4 grid grid-cols-1 gap-4 bg-gray-100 dark:bg-[#03080c];
+    @apply p-2 m-2 sm:p-4 sm:m-4 grid grid-cols-1 gap-4 bg-gray-100 dark:bg-[#03080c];
   }
 
   .app-card {
@@ -95,7 +95,7 @@ body {
   }
 
   .app-login-shell {
-    @apply h-screen overflow-hidden bg-gray-100 p-4 dark:bg-[#03080c] sm:p-6 lg:p-8;
+    @apply h-dvh overflow-hidden bg-gray-100 p-4 dark:bg-[#03080c] sm:p-6 lg:p-8;
   }
 
   .app-login-container{
@@ -124,7 +124,7 @@ body {
   }
 
   .app-login-title2{
-    @apply font-serif font-bold text-5xl tracking-tight text-gray-950 dark:text-[#f5fffc] ; 
+    @apply font-serif font-bold text-4xl sm:text-5xl tracking-tight text-gray-950 dark:text-[#f5fffc] ; 
   }
 
   .app-login-logo {
@@ -305,7 +305,7 @@ body {
   }
 
   .app-report-filters {
-    @apply grid grid-cols-4 gap-3;
+    @apply grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4;
   }
 
   .app-report-filters label {

@@ -199,7 +199,7 @@ export function GerarRelatorio({
         role="dialog"
         aria-modal="true"
         aria-label="Gerar relatório"
-        className="app-card w-full max-w-lg p-6"
+        className="app-card w-full max-w-lg p-4 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between gap-4">

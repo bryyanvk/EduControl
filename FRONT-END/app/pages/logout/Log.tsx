@@ -208,8 +208,8 @@ export function Log() {
       </div>
 
       
-      <section className="flex h-screen w-full items-start justify-center overflow-hidden px-6  lg:w-1/2">
-      <div className="w-full max-w-md pt-24 ">
+      <section className="flex h-full w-full items-start justify-center overflow-y-auto px-6 pb-8 lg:w-1/2">
+      <div className="w-full max-w-md pt-10 sm:pt-24 ">
 
     <form 
     onSubmit={handlelogin}
@@ -358,7 +358,7 @@ export function Log() {
             aria-label="Recuperar senha"
             onClick={(e) => e.stopPropagation()}
             onSubmit={enviarRecuperacao}
-            className="w-full max-w-md rounded-2xl bg-white p-6 text-gray-900 shadow-2xl dark:bg-[#0a141a] dark:text-white"
+            className="w-full max-w-md rounded-2xl bg-white p-4 sm:p-6 text-gray-900 shadow-2xl dark:bg-[#0a141a] dark:text-white"
           >
             <h2 className="text-xl font-bold">Recuperar senha</h2>
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">

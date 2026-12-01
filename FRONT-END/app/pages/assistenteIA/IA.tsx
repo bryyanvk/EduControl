@@ -192,7 +192,7 @@ function confirmarLimpeza() {
 
             </div>
 
-            <span className="text-lg font-semibold text-gray-900 dark:text-[#f5fffc]">
+            <span className="hidden text-lg font-semibold text-gray-900 sm:inline dark:text-[#f5fffc]">
               {usuario?.nome ?? ""}
             </span>
 
@@ -200,10 +200,10 @@ function confirmarLimpeza() {
 
         </div>
 
-        <div className="flex-1 min-h-0 p-6">
+        <div className="flex-1 min-h-0 p-2 sm:p-6">
 
           <div className="flex h-full  min-h-0  flex-col rounded-xl border border-gray-700 bg-[#0d1519]">
-             <div className="flex items-center justify-between border-b border-gray-700 p-4">
+             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-700 p-4">
 
               <div>
 
@@ -227,7 +227,7 @@ function confirmarLimpeza() {
 
             </div>
             <div
-              className="min-h-0    flex-1 overflow-y-auto p-6"
+              className="min-h-0    flex-1 overflow-y-auto p-3 sm:p-6"
               onScroll={(e) => {
 
                 const elemento = e.currentTarget;
@@ -257,7 +257,7 @@ function confirmarLimpeza() {
                   )}
 
                   <div
-                    className={`max-w-[70%] ${
+                    className={`max-w-[85%] sm:max-w-[70%] ${
                       msg.tipo === "usuario"
                         ? "text-right"
                         : "text-left"
@@ -321,7 +321,7 @@ function confirmarLimpeza() {
                     Sugestões rápidas
                   </p>
               
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               
                     <button
                       onClick={() =>
@@ -409,7 +409,7 @@ function confirmarLimpeza() {
           {mostrarConfirmacao && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
           
-            <div className="w-full max-w-md rounded-xl border border-gray-700 bg-[#0d1519] p-6 shadow-2xl">
+            <div className="w-full max-w-md rounded-xl border border-gray-700 bg-[#0d1519] p-4 sm:p-6 shadow-2xl">
             
               <h2 className="text-lg font-semibold text-white">
                 Limpar conversa?

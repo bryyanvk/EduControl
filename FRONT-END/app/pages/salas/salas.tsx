@@ -247,7 +247,7 @@ export function Salas() {
                   className="h-full w-full rounded-full object-cover"
                 />
               </div>
-              <span className="text-lg font-semibold text-gray-900 dark:text-[#f5fffc]">{usuario?.nome ?? ""}</span>
+              <span className="hidden text-lg font-semibold text-gray-900 sm:inline dark:text-[#f5fffc]">{usuario?.nome ?? ""}</span>
             </div>
           </div>
 
@@ -367,7 +367,7 @@ export function Salas() {
 
             <div className="app-report-filters">
 
-              <div className="app-report-search col-span-3">
+              <div className="app-report-search sm:col-span-2 lg:col-span-3">
                 <label>Pesquisar</label>
                 <div>
                   <Search size={17} />
@@ -432,7 +432,8 @@ export function Salas() {
 
             <div className="app-card min-h-60 p-2">
 
-            <table className="w-full text-left border-collapse ">
+            <div className="overflow-x-auto">
+            <table className="min-w-[640px] w-full text-left border-collapse ">
               <thead>
               <tr className="border-b  border-slate-200 text-left dark:border-white/10">
                 
@@ -508,11 +509,13 @@ export function Salas() {
               ))}
             </tbody>
             </table>
+            </div>
           </div>
 
           <div className="app-card p-2">
             <h2 className="p-2 text-lg font-bold">Turmas</h2>
-            <table className="w-full text-left border-collapse">
+            <div className="overflow-x-auto">
+            <table className="min-w-[640px] w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 text-left dark:border-white/10">
                   <th className="py-3 p-2">Turma</th>
@@ -561,6 +564,7 @@ export function Salas() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
 
           </div>

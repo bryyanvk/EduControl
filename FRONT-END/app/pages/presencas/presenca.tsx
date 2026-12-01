@@ -226,7 +226,7 @@ export function Presenca() {
               <button
                 type="button"
                 onClick={() => setModalAberto(true)}
-                className="app-button-relatorio w-50"
+                className="app-button-relatorio sm:w-50"
               >
                 <FilePlus size={18} />
                 Registrar presença
@@ -243,7 +243,7 @@ export function Presenca() {
               />
             </div>
 
-            <span className="text-lg font-semibold text-gray-900 dark:text-[#f5fffc]">
+            <span className="hidden text-lg font-semibold text-gray-900 sm:inline dark:text-[#f5fffc]">
               {usuario?.nome ?? ""}
             </span>
           </div>
@@ -312,7 +312,7 @@ export function Presenca() {
             )}
 
             <div className="app-report-filters">
-              <div className="app-report-search col-span-3">
+              <div className="app-report-search sm:col-span-2 lg:col-span-3">
                 <label>Pesquisar</label>
                 <div>
                   <Search size={17} />
@@ -400,7 +400,8 @@ export function Presenca() {
 
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
               <div className="app-card min-h-60 overflow-hidden p-4">
-                <table className="w-full border-collapse text-left">
+                <div className="overflow-x-auto">
+                <table className="min-w-[640px] w-full border-collapse text-left">
                   <thead>
                     <tr className="border-b border-slate-200 text-left dark:border-white/10">
                       <th className="py-3 p-2">#</th>
@@ -471,6 +472,7 @@ export function Presenca() {
                     ))}
                   </tbody>
                 </table>
+                </div>
 
                 <Paginacao
                   paginaAtual={paginacao.paginaAtual}

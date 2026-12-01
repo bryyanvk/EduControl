@@ -336,7 +336,7 @@ export function Perfil() {
               />
             </div>
 
-            <span className="text-lg font-semibold text-gray-900 dark:text-[#f5fffc]">
+            <span className="hidden text-lg font-semibold text-gray-900 sm:inline dark:text-[#f5fffc]">
               {nome}
             </span>
           </div>
@@ -724,7 +724,7 @@ export function Perfil() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-black/10 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#151515]"
+            className="w-full max-w-md rounded-2xl border border-black/10 bg-white p-4 sm:p-6 shadow-2xl dark:border-white/10 dark:bg-[#151515]"
           >
             <div className="mb-6 flex items-center justify-between">
               <div>

@@ -151,7 +151,7 @@ export function NovaSala({
         role="dialog"
         aria-modal="true"
         aria-label={salaEditando ? "Editar sala" : "Nova sala"}
-        className="app-card max-h-[90vh] w-full max-w-xl overflow-y-auto p-6"
+        className="app-card max-h-[90vh] w-full max-w-xl overflow-y-auto p-4 sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between gap-4">
@@ -229,7 +229,7 @@ export function NovaSala({
           </CampoFormulario>
         </div>
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-gray-500">Salvo no back-end.</p>
 
           <div className="flex gap-2">

@@ -273,7 +273,7 @@ export function Configuracao() {
                 />
               </div>
 
-              <span className="text-lg font-semibold text-gray-900 dark:text-[#f5fffc]">
+              <span className="hidden text-lg font-semibold text-gray-900 sm:inline dark:text-[#f5fffc]">
                 {usuario?.nome ?? ""}
               </span>
             </button>
@@ -716,7 +716,7 @@ export function Configuracao() {
           onClick={() => setModalSenha(false)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-white/10 dark:bg-[#0a141a]"
+            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xl dark:border-white/10 dark:bg-[#0a141a]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-5 flex items-center justify-between">

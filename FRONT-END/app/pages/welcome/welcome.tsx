@@ -355,7 +355,7 @@ export function Welcome() {
             </p>
           </div>
 
-          <div>
+          <div className="w-full sm:w-auto">
             <BuscaGlobal
               alunos={alunos}
               podeVer={{
@@ -378,7 +378,7 @@ export function Welcome() {
               />
             </div>
 
-            <span className="text-lg font-semibold text-gray-900 dark:text-[#f5fffc]">
+            <span className="hidden text-lg font-semibold text-gray-900 sm:inline dark:text-[#f5fffc]">
               {usuario?.nome ?? ""}
             </span>
           </div>
@@ -626,7 +626,8 @@ export function Welcome() {
                 Alunos que precisam de atenção
               </h2>
 
-              <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto">
+              <table className="min-w-[640px] w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-slate-200 text-left dark:border-white/10">
                     <th className="py-3 p-2">#</th>
@@ -695,6 +696,7 @@ export function Welcome() {
                     ))}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         </div>
@@ -710,7 +712,7 @@ export function Welcome() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-2xl border border-black/10 bg-white p-6 shadow-2xl dark:border-white/10 dark:bg-[#151515]"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-black/10 bg-white p-4 sm:p-6 shadow-2xl dark:border-white/10 dark:bg-[#151515]"
           >
             <div className="mb-6 flex items-center justify-between">
               <div>
@@ -742,7 +744,8 @@ export function Welcome() {
                   Nenhum aluno nesta categoria.
                 </p>
               ) : (
-                <table className="w-full text-left border-collapse">
+                <div className="overflow-x-auto">
+                <table className="min-w-[640px] w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-slate-200 text-left dark:border-white/10">
                       <th className="py-3 p-2">#</th>
@@ -771,6 +774,7 @@ export function Welcome() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
 
